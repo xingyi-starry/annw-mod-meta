@@ -1,8 +1,22 @@
 {
   "schema_version": 1,
-  "generation": 1,
-  "issued_at": "2026-12-14T14:12:02Z",
+  "generation": 2,
+  "issued_at": "2026-12-14T15:02:48Z",
   "mods": {
+    "xingyistarry.minimap": [
+      {
+        "version": "1.0.0",
+        "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.minimap/1.0.0.json",
+        "manifest_sha256": "ecf87080e9f395f85082367e7320d44a71f81df078430b5d8cb3f71ed0394cff"
+      }
+    ],
+    "xingyistarry.modelzoom": [
+      {
+        "version": "0.1.0",
+        "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.modelzoom/0.1.0.json",
+        "manifest_sha256": "5c0d9c58f9712dcd84def9a022caa62ba9028a875d6b38e751eb030fffbdd595"
+      }
+    ],
     "xingyistarry.mp": [
       {
         "version": "0.11.3",
