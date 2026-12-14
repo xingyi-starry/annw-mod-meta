@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "mod",
+  "mod": {
+    "id": "xingyistarry.rebalance",
+    "name": "XingyiStarry Rebalance",
+    "version": "1.0.0",
+    "description": "独立单位平衡调整，随包提供 balance.json；每次进入对局时加载配置。",
+    "authors": [
+      "XingyiStarry"
+    ],
+    "license": "MIT",
+    "homepage": "https://github.com/xingyi-starry/annw-rebalance"
+  },
+  "game": {
+    "game_id": "tactical-annihilation",
+    "steam_app_id": 3345550,
+    "assembly_sha256": [
+      "b10f623d82bd1307c334d8ae9ebc5e24c7d8c94d1f4bfff91bfbd25666d7dfba"
+    ],
+    "display_version": "1.0.12"
+  },
+  "runtime": {
+    "bepinex_version": ">=5.4.23.5, <6.0.0"
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "artifact": {
+    "urls": [
+      "https://github.com/xingyi-starry/annw-rebalance/releases/download/v1.0.0/XingyiStarry-Rebalance-1.0.0-annw.zip"
+    ],
+    "size": 9022,
+    "sha256": "76a0fdc5fd80f681d46a9f4a01f996a1c5b8619568bdf93ca44849ee8ec2267d"
+  },
+  "files": [
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Rebalance/XingyiStarry.Rebalance.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Rebalance/XingyiStarry.Rebalance.dll",
+      "size": 16896,
+      "sha256": "f25fa944930245ff3118364672bec21f218a586244acf37222a03ca92797f416"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Rebalance/balance.json",
+      "install_path": "BepInEx/plugins/XingyiStarry.Rebalance/balance.json",
+      "size": 2638,
+      "sha256": "3362f8bec081b7b1421323ca0b3cd45f5e571592e8090af8489a6e6542fe6f08"
+    }
+  ],
+  "plugin_guids": [
+    "xingyistarry.rebalance"
+  ],
+  "exclusive_directories": [
+    "BepInEx/plugins/XingyiStarry.Rebalance"
+  ]
+}
