@@ -8,7 +8,7 @@
 
 ### 文件与 Secret
 
-- 正式公钥应在首次发布时由维护者经独立带外核对后写入 `trust/annw-registry.pub`，并与客户端内置公钥比对。当前该文件**尚未建立**，不能拿测试公钥占位。
+- 正式公钥保存在 `trust/annw-registry.pub`；首次发布时由维护者经独立带外核对，并与客户端内置公钥比对。不能拿测试公钥占位。
 - `ANNW_REGISTRY_MINISIGN_PRIVATE_KEY`：Actions Secret，值为正式 Ed25519 minisign 私钥文件的完整文本（含 `untrusted comment` 与 base64 行），不是口令。
 - `ANNW_REGISTRY_MINISIGN_PASSWORD`：Actions Secret，值为解密上述私钥的密码。若该私钥加密，则此 Secret 是必需的；不要为了方便在正式私钥上去掉密码。
 - publish workflow 会把私钥写入运行器临时目录、限制文件权限、使用后删除，且永不上传 artifact 或日志。
