@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "kind": "mod",
+  "mod": {
+    "id": "xingyistarry.mp",
+    "name": "XingyiStarry MP",
+    "version": "0.11.3",
+    "description": "《湮灭之战》多人联机插件，支持公共中继、TCP 直连、对局中加入与联机存档。",
+    "authors": [
+      "XingyiStarry"
+    ],
+    "license": "MIT",
+    "homepage": "https://github.com/xingyi-starry/annw-mp"
+  },
+  "game": {
+    "game_id": "tactical-annihilation",
+    "steam_app_id": 3345550,
+    "assembly_sha256": [
+      "b10f623d82bd1307c334d8ae9ebc5e24c7d8c94d1f4bfff91bfbd25666d7dfba"
+    ],
+    "display_version": "1.0.12"
+  },
+  "runtime": {
+    "bepinex_version": ">=5.4.23.5, <6.0.0"
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "artifact": {
+    "urls": [
+      "https://github.com/xingyi-starry/annw-mp/releases/download/v0.11.3/XingyiStarry-MP-0.11.3-annw.zip"
+    ],
+    "size": 656430,
+    "sha256": "c13a17b9f33067f18dc0b697f451ff08735ec036ab378f3d930c828d04ca1092"
+  },
+  "files": [
+    {
+      "archive_path": "BepInEx/config/xingyistarry.mp.cfg",
+      "install_path": "BepInEx/config/xingyistarry.mp.cfg",
+      "size": 42,
+      "sha256": "01419156f384532e51d79fe0b38d035b61e1904497cc5a9a3ed6417c4810d47a"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/Google.Protobuf.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/Google.Protobuf.dll",
+      "size": 472864,
+      "sha256": "6993ed65994db39340c1416c39cf210c2733a2f6c33f1b41f6dd7371a709a6c3"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/System.Buffers.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/System.Buffers.dll",
+      "size": 27992,
+      "sha256": "9444b5a41a816b193c033bec199d74cdfc8298ed8300a3c39a4e953dec137494"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/System.Memory.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/System.Memory.dll",
+      "size": 148760,
+      "sha256": "41b5e1a4c59abdb1ce1467f58c3d9fd06d39dff4fc61d500a2410fece8037f4b"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/System.Numerics.Vectors.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/System.Numerics.Vectors.dll",
+      "size": 163712,
+      "sha256": "2324ee5a35674269225e2aa20957ce8830dbca0cffb918bd593f7a3222dee480"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/System.Runtime.CompilerServices.Unsafe.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/System.Runtime.CompilerServices.Unsafe.dll",
+      "size": 23600,
+      "sha256": "1ad2dd7225d5162a0fd3a3b337a1949448520e3130a4bc8e010ec02f76097500"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.Protocol.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.Protocol.dll",
+      "size": 485888,
+      "sha256": "a95fae2ae48146f6fae47fac2fbb9f01f8dbd60ed9a1b88d4aee0623120508ff"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.dll",
+      "size": 395264,
+      "sha256": "4c5e9230bb2f0b3e452b4cbaf0fcc209b655e3eb13bb6524e35780719580103d"
+    }
+  ],
+  "plugin_guids": [
+    "xingyistarry.mp"
+  ],
+  "exclusive_directories": [
+    "BepInEx/plugins/XingyiStarry.Mp"
+  ]
+}

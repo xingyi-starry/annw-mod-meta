@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": 1,
+  "issued_at": "2026-12-14T14:12:02Z",
+  "mods": {
+    "xingyistarry.mp": [
+      {
+        "version": "0.11.3",
+        "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.mp/0.11.3.json",
+        "manifest_sha256": "5f18b370833f52c402e4c4280ee4543846c64c7de48e0862b799f6827081b652"
+      }
+    ]
+  },
+  "runtimes": {
+    "bepinex": [
+      {
+        "version": "5.4.23.5",
+        "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/runtimes/bepinex/5.4.23.5.json",
+        "manifest_sha256": "d9a29f4e715659ce481125350770262e0c0d62db4cdc4a8d645777e0e29317e5"
+      }
+    ]
+  }
+}

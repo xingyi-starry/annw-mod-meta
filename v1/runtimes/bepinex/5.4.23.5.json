@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "kind": "runtime",
+  "runtime": {
+    "id": "bepinex",
+    "name": "BepInEx 5 Windows x64",
+    "version": "5.4.23.5",
+    "description": "BepInEx 官方 Windows x64 运行时；core 与 Doorstop 独立于普通 Mod、以固定哈希安装。",
+    "homepage": "https://docs.bepinex.dev/"
+  },
+  "game": {
+    "game_id": "tactical-annihilation",
+    "steam_app_id": 3345550,
+    "assembly_sha256": [
+      "b10f623d82bd1307c334d8ae9ebc5e24c7d8c94d1f4bfff91bfbd25666d7dfba"
+    ],
+    "display_version": "1.0.12"
+  },
+  "artifact": {
+    "urls": [
+      "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.5/BepInEx_win_x64_5.4.23.5.zip"
+    ],
+    "size": 639118,
+    "sha256": "82f9878551030f54657792c0740d9d51a09500eeae1fba21106b0c441e6732c4"
+  },
+  "files": [
+    {
+      "archive_path": ".doorstop_version",
+      "install_path": ".doorstop_version",
+      "size": 5,
+      "sha256": "75a2f501000d4fe28f74bc7ee66dae5581959d28b6c44f0c1b0c05cd5ba261e6"
+    },
+    {
+      "archive_path": "doorstop_config.ini",
+      "install_path": "doorstop_config.ini",
+      "size": 1460,
+      "sha256": "4d5c6dfa0f771c6a5b1b0c559aca0bd0ece7d08b08fff894708dc3b73ce73cfc"
+    },
+    {
+      "archive_path": "winhttp.dll",
+      "install_path": "winhttp.dll",
+      "size": 26112,
+      "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+    },
+    {
+      "archive_path": "BepInEx/core/0Harmony.dll",
+      "install_path": "BepInEx/core/0Harmony.dll",
+      "size": 204800,
+      "sha256": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031"
+    },
+    {
+      "archive_path": "BepInEx/core/0Harmony.xml",
+      "install_path": "BepInEx/core/0Harmony.xml",
+      "size": 267107,
+      "sha256": "d1f02fc3ada3a13da307de421225bfe56ebe24064370980979391c4be021672f"
+    },
+    {
+      "archive_path": "BepInEx/core/0Harmony20.dll",
+      "install_path": "BepInEx/core/0Harmony20.dll",
+      "size": 112640,
+      "sha256": "c755a5ab2712915a32f9a850d580a8c1b70ff1653bc76600f2767aa8ffccc663"
+    },
+    {
+      "archive_path": "BepInEx/core/BepInEx.dll",
+      "install_path": "BepInEx/core/BepInEx.dll",
+      "size": 128512,
+      "sha256": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70"
+    },
+    {
+      "archive_path": "BepInEx/core/BepInEx.Harmony.dll",
+      "install_path": "BepInEx/core/BepInEx.Harmony.dll",
+      "size": 6656,
+      "sha256": "00c8f2ac48593e4d45ce4eb26ce4e68b18113c5c489b38b8bf0850f65830d601"
+    },
+    {
+      "archive_path": "BepInEx/core/BepInEx.Harmony.xml",
+      "install_path": "BepInEx/core/BepInEx.Harmony.xml",
+      "size": 4056,
+      "sha256": "a04fedf08f7c81f5d01aba6f2840a7ffce50b79bbd24587d8dbe69ab73971d29"
+    },
+    {
+      "archive_path": "BepInEx/core/BepInEx.Preloader.dll",
+      "install_path": "BepInEx/core/BepInEx.Preloader.dll",
+      "size": 43008,
+      "sha256": "55d3895351a9d16b63b6f35f1c01b44ac650979e853d0bd3a442b92a082af64f"
+    },
+    {
+      "archive_path": "BepInEx/core/BepInEx.Preloader.xml",
+      "install_path": "BepInEx/core/BepInEx.Preloader.xml",
+      "size": 7964,
+      "sha256": "33275b2783b7b99495a02c098ee86d6a9a2783e884a5c9369021f20c94cf99e7"
+    },
+    {
+      "archive_path": "BepInEx/core/BepInEx.xml",
+      "install_path": "BepInEx/core/BepInEx.xml",
+      "size": 89835,
+      "sha256": "7ba2266061b9f8a9f146218a312bfdd0d7f2b53a99a7e66c957215c6b66ca0d7"
+    },
+    {
+      "archive_path": "BepInEx/core/HarmonyXInterop.dll",
+      "install_path": "BepInEx/core/HarmonyXInterop.dll",
+      "size": 23552,
+      "sha256": "7ce1342d3afa0334b59a3e38c0aed15e162b9abe9d46f95f34be44af47f3b493"
+    },
+    {
+      "archive_path": "BepInEx/core/Mono.Cecil.dll",
+      "install_path": "BepInEx/core/Mono.Cecil.dll",
+      "size": 339456,
+      "sha256": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6"
+    },
+    {
+      "archive_path": "BepInEx/core/Mono.Cecil.Mdb.dll",
+      "install_path": "BepInEx/core/Mono.Cecil.Mdb.dll",
+      "size": 43008,
+      "sha256": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e"
+    },
+    {
+      "archive_path": "BepInEx/core/Mono.Cecil.Pdb.dll",
+      "install_path": "BepInEx/core/Mono.Cecil.Pdb.dll",
+      "size": 86528,
+      "sha256": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984"
+    },
+    {
+      "archive_path": "BepInEx/core/Mono.Cecil.Rocks.dll",
+      "install_path": "BepInEx/core/Mono.Cecil.Rocks.dll",
+      "size": 27648,
+      "sha256": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927"
+    },
+    {
+      "archive_path": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+      "install_path": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+      "size": 105984,
+      "sha256": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c"
+    },
+    {
+      "archive_path": "BepInEx/core/MonoMod.RuntimeDetour.xml",
+      "install_path": "BepInEx/core/MonoMod.RuntimeDetour.xml",
+      "size": 9414,
+      "sha256": "54887808960d156550b37d602d08847607aa9e908d039f2765fb0b5e79394aa4"
+    },
+    {
+      "archive_path": "BepInEx/core/MonoMod.Utils.dll",
+      "install_path": "BepInEx/core/MonoMod.Utils.dll",
+      "size": 187904,
+      "sha256": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9"
+    },
+    {
+      "archive_path": "BepInEx/core/MonoMod.Utils.xml",
+      "install_path": "BepInEx/core/MonoMod.Utils.xml",
+      "size": 78973,
+      "sha256": "0577b362023a3432d6e8d7934c5eddc3e08fdbb19e191af083e341562c5ede38"
+    }
+  ],
+  "ignored_archive_entries": [
+    "changelog.txt"
+  ]
+}
