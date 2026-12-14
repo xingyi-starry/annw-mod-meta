@@ -75,49 +75,24 @@ mods/<mod_id>/<version>.json
 
 `game.assembly_sha256` 填写实际适配验证的 Assembly 哈希，`display_version` 只是显示文字。BepInEx 5 示例版本范围写为 `>=5.4.23.5, <6.0.0`，运行时实际需要 x64 官方包。`mod.version` 和普通依赖使用 SemVer；runtime 版本及范围使用独立的 RuntimeVersion 规则，接受三段或四段纯数字版本，四段版本不能强行截成 SemVer。
 
-## XingyiStarry MP 0.11.3 的复现步骤
+## XingyiStarry MP 的标准包
 
-旧标准候选包包含根 BAT，不能直接提交。以下步骤从该 ZIP 提取**已核实的 8 个载荷**并重打标准 asset；不修改 DLL/cfg 字节，也不复制 ZIP 到本仓库。调整为你本机实际路径：
+MP 的 `package.ps1` 会额外生成 `XingyiStarry-MP-<version>-annw.zip`；这是应登记到清单的独立 Release asset。它只包含插件 DLL 和配置文件，不包含根 BAT、运行时、外层文档或许可证。许可声明保留在同一 Release 的手动安装下载中。
 
-```powershell
-$Source = 'D:\code\annw-lan\annw-mp\releases\0.11.3\installers\XingyiStarry-MP-0.11.3.zip'
-$Stage = Join-Path $env:TEMP 'XingyiStarry-MP-0.11.3-annw-staging'
-$Asset = Join-Path $env:TEMP 'XingyiStarry-MP-0.11.3-annw.zip'
-$Allowed = @(
-    'BepInEx/config/xingyistarry.mp.cfg',
-    'BepInEx/plugins/XingyiStarry.Mp/Google.Protobuf.dll',
-    'BepInEx/plugins/XingyiStarry.Mp/System.Buffers.dll',
-    'BepInEx/plugins/XingyiStarry.Mp/System.Memory.dll',
-    'BepInEx/plugins/XingyiStarry.Mp/System.Numerics.Vectors.dll',
-    'BepInEx/plugins/XingyiStarry.Mp/System.Runtime.CompilerServices.Unsafe.dll',
-    'BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.dll',
-    'BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.Protocol.dll'
-)
-if (Test-Path -LiteralPath $Stage) { Remove-Item -Recurse -Force -LiteralPath $Stage }
-New-Item -ItemType Directory -Path $Stage | Out-Null
-Add-Type -AssemblyName System.IO.Compression
-$Zip = [IO.Compression.ZipFile]::OpenRead($Source)
-try {
-    foreach ($Relative in $Allowed) {
-        $Entry = $Zip.GetEntry($Relative)
-        if ($null -eq $Entry) { throw "缺少 $Relative" }
-        $Target = Join-Path $Stage ($Relative.Replace('/', '\'))
-        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Target) | Out-Null
-        [IO.Compression.ZipFileExtensions]::ExtractToFile($Entry, $Target)
-    }
-} finally { $Zip.Dispose() }
-if (Test-Path -LiteralPath $Asset) { Remove-Item -Force -LiteralPath $Asset }
-Compress-Archive -Path (Join-Path $Stage '*') -DestinationPath $Asset -CompressionLevel Optimal
-Get-FileHash -Algorithm SHA256 -LiteralPath $Asset
+首个正式清单是 [`mods/xingyistarry.mp/0.11.3.json`](../mods/xingyistarry.mp/0.11.3.json)。其载荷取自 0.11.3 已发布的线上 ZIP，排除卸载 BAT 后由 `annw-mod-tool manifest pack` 生成标准包；DLL 和配置字节未更改。不要用相同 `PluginVersion` 的开发构建覆盖已发布版本。
+
+后续版本先发布 `-annw.zip`，再用实际制品生成新版本清单，并执行：
+
+```text
+annw-mod-tool manifest validate mods/xingyistarry.mp/<version>.json
+annw-mod-tool archive verify XingyiStarry-MP-<version>-annw.zip mods/xingyistarry.mp/<version>.json
 ```
-
-重新计算输出 ZIP 的整包大小/哈希，并逐项对照 `examples/xingyistarry.mp/0.11.3.json`。只有作者把此 `*-annw.zip` 上传 Release 后才可激活；当前 `examples` 的内容清单状态仍是“待作者发布标准 asset”。
 
 ## 4. 提 PR 与审阅
 
 PR 应包含来源 Release、标准 asset URL、整包哈希、兼容性测试说明，以及是否有依赖变化。审阅者需检查作者身份、许可证、实际 ZIP，而不只看 JSON 格式。
 
-CI 固定 `annw-mod-manager` 的 `v0.1.0`，运行 Schema、基础安全策略和本地合成 fixture。远程网络验包仅在仓库变量 `ANNW_VALIDATE_REMOTE_ARTIFACTS=true` 时启用；它绝不自动把 MP 旧 ZIP 当作合规 asset。
+本仓库 CLI 固定独立 `annw-mod-schema` 的源码提交，使用共用 Rust 核心 运行 Schema、基础安全策略和本地合成 fixture；不依赖桌面客户端安装或 Release。远程网络验包仅在仓库变量 `ANNW_VALIDATE_REMOTE_ARTIFACTS=true` 时启用；它绝不自动把 MP 旧 ZIP 当作合规 asset。
 
 合并后才由 main 上受保护 workflow 生成新索引。generation 必须比 registry 分支已有值大，索引必须 minisign 签名。若 Secrets、私钥/公钥匹配、generation 或验证失败，发布会停止，不上传 unsigned 结果。
 

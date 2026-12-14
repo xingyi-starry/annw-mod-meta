@@ -15,8 +15,6 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  MANAGER_REPOSITORY: https://github.com/xingyi-starry/annw-mod-manager
-  MANAGER_TAG: v0.1.0
 
 jobs:
   validate-local:
@@ -34,30 +32,27 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: "1.81.0"
-      - name: Install pinned registry CLI
-        run: cargo install annw-mod-tool --locked --git "$MANAGER_REPOSITORY" --tag "$MANAGER_TAG"
+          toolchain: "1.100.1"
+      - name: Build locked registry CLI
+        run: |
+          cargo build --locked --release -p annw-mod-tool
+          echo "$GITHUB_WORKSPACE/target/release" >> "$GITHUB_PATH"
       - name: Export schemas and validate local archives
         run: python tools/validate.py
       - name: Reject modification of existing immutable versions
         if: github.event_name == 'pull_request'
         run: python tools/check_repository.py --base-ref origin/main
 
-  manager-unit-tests:
-    name: Pinned manager core unit tests
+  cli-tests:
+    name: Registry CLI unit tests
     runs-on: ubuntu-24.04
     steps:
-      - name: Check out exact manager release tag
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          repository: xingyi-starry/annw-mod-manager
-          ref: v0.1.0
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: "1.81.0"
-      - name: Test core including in-memory signature fixtures
-        run: cargo test --locked -p annw-mod-core
+          toolchain: "1.100.1"
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --workspace
 
   validate-remote:
     name: Explicitly enabled production asset verification
@@ -74,8 +69,10 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: "1.81.0"
-      - name: Install pinned registry CLI
-        run: cargo install annw-mod-tool --locked --git "$MANAGER_REPOSITORY" --tag "$MANAGER_TAG"
+          toolchain: "1.100.1"
+      - name: Build locked registry CLI
+        run: |
+          cargo build --locked --release -p annw-mod-tool
+          echo "$GITHUB_WORKSPACE/target/release" >> "$GITHUB_PATH"
       - name: Download and verify only active manifests
         run: python tools/validate.py --remote

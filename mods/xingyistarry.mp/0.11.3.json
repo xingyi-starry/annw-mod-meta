@@ -1,12 +1,11 @@
 {
-  "document_kind": "annw-verified-content-inventory/v1",
-  "publication_status": "pending_standard_asset",
-  "notice_zh": "已验证的本地内容清单，待作者发布不含根 BAT 的标准 asset；不是 core ModManifest，不进入 registry 索引。",
+  "schema_version": 1,
+  "kind": "mod",
   "mod": {
     "id": "xingyistarry.mp",
     "name": "XingyiStarry MP",
     "version": "0.11.3",
-    "description": "《湮灭之战》多人联机插件。",
+    "description": "《湮灭之战》多人联机插件，支持公共中继、TCP 直连、对局中加入与联机存档。",
     "authors": [
       "XingyiStarry"
     ],
@@ -21,45 +20,24 @@
     ],
     "display_version": "1.0.12"
   },
-  "runtime_requirement": {
-    "bepinex_version": ">=5.4.23.5, <6.0.0",
-    "platform": "windows-x64"
+  "runtime": {
+    "bepinex_version": ">=5.4.23.5, <6.0.0"
   },
-  "plugin_guids": [
-    "xingyistarry.mp"
-  ],
-  "release_review": {
-    "release_url": "https://github.com/xingyi-starry/annw-mp/releases/tag/v0.11.3",
-    "standard_asset_present": false,
-    "observed_zip_asset_names": [
-      "XingyiStarry-MP-0.11.3.zip",
-      "XingyiStarry-MP-0.11.3-with-BepInEx.zip"
+  "dependencies": [],
+  "conflicts": [],
+  "artifact": {
+    "urls": [
+      "https://github.com/xingyi-starry/annw-mp/releases/download/v0.11.3/XingyiStarry-MP-0.11.3-annw.zip"
     ],
-    "note_zh": "只读查询 Release 资产元数据确认没有单独的标准 asset；未把上述旧 ZIP 写入 artifact。"
-  },
-  "exclusive_directories": [
-    "BepInEx/plugins/XingyiStarry.Mp"
-  ],
-  "observed_source_archive": {
-    "local_path_at_review": "../annw-mp/releases/0.11.3/installers/XingyiStarry-MP-0.11.3.zip",
-    "size": 663500,
-    "sha256": "8d4dcb6b439c6e56e4644ddc9363d2adb5eb64c0d6269d20e94d24cd6e54381c",
-    "is_acceptable_registry_artifact": false,
-    "rejected_entries": [
-      {
-        "archive_path": "Uninstall-XingyiStarry-MP.bat",
-        "size": 3273,
-        "sha256": "62414dcf22707f6e35f42407d80d2ed2bc4b48be7d07fdd2754348a12d66b523",
-        "reason": "新 registry 普通 Mod 禁止游戏根目录脚本；重新打包时排除。"
-      }
-    ]
+    "size": 656430,
+    "sha256": "c13a17b9f33067f18dc0b697f451ff08735ec036ab378f3d930c828d04ca1092"
   },
   "files": [
     {
       "archive_path": "BepInEx/config/xingyistarry.mp.cfg",
       "install_path": "BepInEx/config/xingyistarry.mp.cfg",
-      "size": 40,
-      "sha256": "763f8d0dfd831016af3d17d05b5d1a86381d7af53a384b13fd61d9e19e247a9f"
+      "size": 42,
+      "sha256": "01419156f384532e51d79fe0b38d035b61e1904497cc5a9a3ed6417c4810d47a"
     },
     {
       "archive_path": "BepInEx/plugins/XingyiStarry.Mp/Google.Protobuf.dll",
@@ -92,16 +70,22 @@
       "sha256": "1ad2dd7225d5162a0fd3a3b337a1949448520e3130a4bc8e010ec02f76097500"
     },
     {
-      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.dll",
-      "install_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.dll",
-      "size": 395264,
-      "sha256": "ce8c312961d9d19af0f33cf5c61c7172753307e4f6dd20c2b49bb87384afb64b"
-    },
-    {
       "archive_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.Protocol.dll",
       "install_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.Protocol.dll",
       "size": 485888,
-      "sha256": "722eff89b2fd57ad366c43f0425d3f9595a7a715833d6948efc813c7df3d2bb4"
+      "sha256": "a95fae2ae48146f6fae47fac2fbb9f01f8dbd60ed9a1b88d4aee0623120508ff"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.dll",
+      "size": 395264,
+      "sha256": "4c5e9230bb2f0b3e452b4cbaf0fcc209b655e3eb13bb6524e35780719580103d"
     }
+  ],
+  "plugin_guids": [
+    "xingyistarry.mp"
+  ],
+  "exclusive_directories": [
+    "BepInEx/plugins/XingyiStarry.Mp"
   ]
 }

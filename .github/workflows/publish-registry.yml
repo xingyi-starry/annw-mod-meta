@@ -14,8 +14,6 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   DEFAULT_RAW_HOST: https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry
-  MANAGER_REPOSITORY: https://github.com/xingyi-starry/annw-mod-manager
-  MANAGER_TAG: v0.1.0
 
 jobs:
   publish:
@@ -64,9 +62,11 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: "1.81.0"
-      - name: Install pinned registry CLI
-        run: cargo install annw-mod-tool --locked --git "$MANAGER_REPOSITORY" --tag "$MANAGER_TAG"
+          toolchain: "1.100.1"
+      - name: Build locked registry CLI
+        run: |
+          cargo build --locked --release -p annw-mod-tool
+          echo "$GITHUB_WORKSPACE/target/release" >> "$GITHUB_PATH"
       - name: Install minisign signature provider
         run: |
           sudo apt-get update

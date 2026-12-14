@@ -1,0 +1,3 @@
+interface:
+  display_name: "ANNW Mod 制作"
+  short_description: "Prepare and verify ANNW mod payloads and manifests"

@@ -18,11 +18,19 @@
 
 用现有 `annw-mod-tool mirror sync` 生成普通输出目录，再用维护者已有的 R2/S3/Nginx/对象存储部署工具上传。CLI 不绑定云厂商，本仓库发布 workflow 也不上传云。
 
+CLI 源码在本仓库 `crates/cli`；它使用独立 `annw-mod-schema` 的共用验签与归档规则：
+
+```text
+annw-mod-tool mirror sync <index> <public_key> <output> [--signature <path_or_url>] [--artifact-host <host>]
+```
+
 制品不可变，可以设置长期 immutable 缓存；索引和签名应及时刷新。方案应先发布新 manifest/制品，再原子替换 `index.json` 与 `index.json.minisig`；客户端只接受验签、清单哈希和 generation 检查全部成功的新索引。
 
 ## 候选与回退
 
 客户端可对单个制品依次尝试 `{api_host}/v1/artifacts/sha256/{sha256}` 和签名清单中的作者 URL。每个候选必须满足同一个已签名大小和 SHA-256；404、网络中断、大小或哈希不符都不能降低要求。
+
+成功文件按内容哈希缓存到本地 `cache/artifacts/sha256/<hash>`，后续命中不依赖原始 URL 或文件名。
 
 运维边界：
 

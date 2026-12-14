@@ -123,7 +123,7 @@ def build(output: Path) -> None:
     print(
         "Local-only archive URL fixture ready. Validate each manifest with "
         "annw-mod-tool using --allow-file-urls, verify its archive, then build an index. "
-        "For a signed end-to-end test use the manager/core fixed test fixture key only; "
+        "For a signed end-to-end test use the schema/core fixed test fixture key only; "
         "do not generate or substitute a production key. Fixtures are not copied into the repository root."
     )
 

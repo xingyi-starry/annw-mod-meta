@@ -1,9 +1,10 @@
 CC0 1.0 Universal
 
-The metadata, schemas, examples and documentation in this repository are
-dedicated to the public domain under CC0 1.0 Universal. The complete legal
-code is reproduced in LICENSES/CC0-1.0.txt.
+The registry metadata and data examples in this repository are dedicated to
+the public domain under CC0 1.0 Universal. The complete legal code is
+reproduced in LICENSES/CC0-1.0.txt.
 
-Auxiliary workflow and fixture source files under tools/ are licensed under
-the MIT License; see LICENSES/MIT.txt. This separate licensing does not change
-the licenses of mods, runtimes, downloaded artifacts or their dependencies.
+CLI source, scripts and workflows, Skills, developer documentation and the
+schemas exported from the MIT core are licensed under the MIT License;
+see LICENSES/MIT.txt. This separate licensing does not change the licenses
+of mods, runtimes, downloaded artifacts or their dependencies.

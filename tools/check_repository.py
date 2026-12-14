@@ -112,12 +112,6 @@ def check_active_documents() -> None:
             raise CheckError(f"{path.relative_to(ROOT)}: incomplete core/Doorstop runtime")
         if document.get("ignored_archive_entries", []) != ["changelog.txt"]:
             raise CheckError(f"{path.relative_to(ROOT)}: only explicit official changelog.txt may be ignored")
-    pending_path = ROOT / "examples" / "xingyistarry.mp" / "0.11.3.json"
-    pending = read_json(pending_path)
-    if pending.get("publication_status") != "pending_standard_asset" or "artifact" in pending:
-        raise CheckError("real MP inventory must stay non-active and contain no fabricated artifact URL")
-    if len(pending.get("files", [])) != 8 or any("Uninstall" in item["archive_path"] for item in pending["files"]):
-        raise CheckError("real MP inventory must contain only the verified seven DLLs plus cfg")
 
 
 def check_base_immutable(base_ref: str) -> None:
@@ -168,7 +162,7 @@ def main() -> None:
         parser.error("--previous-index and --new-index must be supplied together")
     try:
         for path in sorted(ROOT.rglob("*.json")):
-            if ".git" not in path.parts and not any(part in {".tmp", "v1"} for part in path.parts):
+            if ".git" not in path.parts and not any(part in {".tmp", "v1", "target"} for part in path.parts):
                 read_json(path)
         check_active_documents()
         if args.base_ref:
