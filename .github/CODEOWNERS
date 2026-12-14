@@ -1,0 +1,5 @@
+# Registry metadata and especially signing automation require maintainer review.
+* @xingyi-starry
+/.github/workflows/ @xingyi-starry
+/trust/ @xingyi-starry
+/schemas/ @xingyi-starry

@@ -1,0 +1,161 @@
+name: Publish signed static registry
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: registry-production-publish
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  DEFAULT_RAW_HOST: https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry
+  MANAGER_REPOSITORY: https://github.com/xingyi-starry/annw-mod-manager
+  MANAGER_TAG: v0.1.0
+
+jobs:
+  publish:
+    name: Validate, sign and append registry branch
+    if: >-
+      github.repository == 'xingyi-starry/annw-mod-meta' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    environment: registry-production
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the exact triggering main commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Require production secrets and public trust anchor
+        env:
+          ANNW_PRIVATE_KEY: ${{ secrets.ANNW_REGISTRY_MINISIGN_PRIVATE_KEY }}
+          ANNW_KEY_PASSWORD: ${{ secrets.ANNW_REGISTRY_MINISIGN_PASSWORD }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          if [[ -z "${ANNW_PRIVATE_KEY:-}" ]]; then
+            echo "::error::ANNW_REGISTRY_MINISIGN_PRIVATE_KEY is missing; refusing unsigned publication."
+            exit 1
+          fi
+          if [[ -z "${ANNW_KEY_PASSWORD:-}" ]]; then
+            echo "::error::ANNW_REGISTRY_MINISIGN_PASSWORD is missing; refusing to weaken encrypted-key handling."
+            exit 1
+          fi
+          if [[ ! -s trust/annw-registry.pub ]]; then
+            echo "::error::trust/annw-registry.pub is missing; provision and independently review the production public key."
+            exit 1
+          fi
+          if [[ "$ANNW_PRIVATE_KEY" == *"test fixture"* || "$ANNW_PRIVATE_KEY" == *"TEST ONLY"* ]]; then
+            echo "::error::A test key is explicitly rejected for production."
+            exit 1
+          fi
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.81.0"
+      - name: Install pinned registry CLI
+        run: cargo install annw-mod-tool --locked --git "$MANAGER_REPOSITORY" --tag "$MANAGER_TAG"
+      - name: Install minisign signature provider
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes minisign
+          minisign -v
+      - name: Validate schemas and every active remote archive
+        run: python tools/validate.py --remote
+      - name: Load and verify the previous signed registry
+        id: previous
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/publish
+          set +e
+          git ls-remote --exit-code --heads origin refs/heads/registry >/dev/null 2>&1
+          remote_status=$?
+          set -e
+          if [[ $remote_status -eq 0 ]]; then
+            git fetch --no-tags origin refs/heads/registry:refs/remotes/origin/registry
+            git show origin/registry:v1/index.json > .tmp/publish/previous-index.json
+            git show origin/registry:v1/index.json.minisig > .tmp/publish/previous-index.json.minisig
+            annw-mod-tool index verify .tmp/publish/previous-index.json \
+              .tmp/publish/previous-index.json.minisig trust/annw-registry.pub
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif [[ $remote_status -eq 2 ]]; then
+            echo "registry branch does not exist; this must be generation 1"
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Unable to query existing registry branch; refusing to guess its generation."
+            exit "$remote_status"
+          fi
+      - name: Build previous-generation-plus-one static registry
+        env:
+          PREVIOUS_EXISTS: ${{ steps.previous.outputs.exists }}
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/publish/source
+          if [[ -d mods ]]; then cp -R mods .tmp/publish/source/; fi
+          cp -R runtimes .tmp/publish/source/
+          previous_args=()
+          if [[ "$PREVIOUS_EXISTS" == "true" ]]; then
+            previous_args=(.tmp/publish/previous-index.json)
+          fi
+          annw-mod-tool index build .tmp/publish/source .tmp/publish/output \
+            "$DEFAULT_RAW_HOST" "${previous_args[@]}"
+          if [[ "$PREVIOUS_EXISTS" == "true" ]]; then
+            python tools/check_repository.py \
+              --previous-index .tmp/publish/previous-index.json \
+              --new-index .tmp/publish/output/v1/index.json
+          fi
+      - name: Derive and compare trust anchor, sign, then verify
+        env:
+          ANNW_PRIVATE_KEY: ${{ secrets.ANNW_REGISTRY_MINISIGN_PRIVATE_KEY }}
+          MINISIGN_PASSWORD: ${{ secrets.ANNW_REGISTRY_MINISIGN_PASSWORD }}
+          PREVIOUS_EXISTS: ${{ steps.previous.outputs.exists }}
+        run: |
+          set -euo pipefail
+          key="$RUNNER_TEMP/annw-registry-production.key"
+          derived="$RUNNER_TEMP/annw-registry-derived.pub"
+          trap 'rm -f "$key" "$derived"' EXIT
+          umask 077
+          printf '%s\n' "$ANNW_PRIVATE_KEY" > "$key"
+          chmod 600 "$key"
+          # Ubuntu 24.04's minisign uses the core-compatible Ed25519 key format.
+          # minisign 0.11 reads encrypted-key passwords from stdin, not the environment.
+          printf '%s\n' "$MINISIGN_PASSWORD" | minisign -R -s "$key" -p "$derived"
+          cmp "$derived" trust/annw-registry.pub
+          printf '%s\n' "$MINISIGN_PASSWORD" | annw-mod-tool index sign .tmp/publish/output/v1/index.json "$key" \
+            .tmp/publish/output/v1/index.json.minisig --minisign minisign
+          annw-mod-tool index verify .tmp/publish/output/v1/index.json \
+            .tmp/publish/output/v1/index.json.minisig trust/annw-registry.pub
+          if [[ "$PREVIOUS_EXISTS" != "true" ]]; then
+            python -c 'import json; assert json.load(open(".tmp/publish/output/v1/index.json"))["generation"] == 1'
+          fi
+      - name: Append generated v1 to registry without force push
+        env:
+          PREVIOUS_EXISTS: ${{ steps.previous.outputs.exists }}
+        run: |
+          set -euo pipefail
+          if [[ "$PREVIOUS_EXISTS" == "true" ]]; then
+            git worktree add --detach .tmp/registry-worktree origin/registry
+          else
+            git worktree add --detach .tmp/registry-worktree HEAD
+            git -C .tmp/registry-worktree switch --orphan registry-publish
+          fi
+          rm -rf .tmp/registry-worktree/v1
+          cp -R .tmp/publish/output/v1 .tmp/registry-worktree/v1
+          git -C .tmp/registry-worktree config user.name "github-actions[bot]"
+          git -C .tmp/registry-worktree config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .tmp/registry-worktree add -f v1
+          generation="$(python -c 'import json; print(json.load(open(".tmp/publish/output/v1/index.json"))["generation"])')"
+          git -C .tmp/registry-worktree commit -m "Publish signed registry generation $generation"
+          git -C .tmp/registry-worktree push origin HEAD:refs/heads/registry

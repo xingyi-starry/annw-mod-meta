@@ -1,0 +1,107 @@
+{
+  "document_kind": "annw-verified-content-inventory/v1",
+  "publication_status": "pending_standard_asset",
+  "notice_zh": "已验证的本地内容清单，待作者发布不含根 BAT 的标准 asset；不是 core ModManifest，不进入 registry 索引。",
+  "mod": {
+    "id": "xingyistarry.mp",
+    "name": "XingyiStarry MP",
+    "version": "0.11.3",
+    "description": "《湮灭之战》多人联机插件。",
+    "authors": [
+      "XingyiStarry"
+    ],
+    "license": "MIT",
+    "homepage": "https://github.com/xingyi-starry/annw-mp"
+  },
+  "game": {
+    "game_id": "tactical-annihilation",
+    "steam_app_id": 3345550,
+    "assembly_sha256": [
+      "b10f623d82bd1307c334d8ae9ebc5e24c7d8c94d1f4bfff91bfbd25666d7dfba"
+    ],
+    "display_version": "1.0.12"
+  },
+  "runtime_requirement": {
+    "bepinex_version": ">=5.4.23.5, <6.0.0",
+    "platform": "windows-x64"
+  },
+  "plugin_guids": [
+    "xingyistarry.mp"
+  ],
+  "release_review": {
+    "release_url": "https://github.com/xingyi-starry/annw-mp/releases/tag/v0.11.3",
+    "standard_asset_present": false,
+    "observed_zip_asset_names": [
+      "XingyiStarry-MP-0.11.3.zip",
+      "XingyiStarry-MP-0.11.3-with-BepInEx.zip"
+    ],
+    "note_zh": "只读查询 Release 资产元数据确认没有单独的标准 asset；未把上述旧 ZIP 写入 artifact。"
+  },
+  "exclusive_directories": [
+    "BepInEx/plugins/XingyiStarry.Mp"
+  ],
+  "observed_source_archive": {
+    "local_path_at_review": "../annw-mp/releases/0.11.3/installers/XingyiStarry-MP-0.11.3.zip",
+    "size": 663500,
+    "sha256": "8d4dcb6b439c6e56e4644ddc9363d2adb5eb64c0d6269d20e94d24cd6e54381c",
+    "is_acceptable_registry_artifact": false,
+    "rejected_entries": [
+      {
+        "archive_path": "Uninstall-XingyiStarry-MP.bat",
+        "size": 3273,
+        "sha256": "62414dcf22707f6e35f42407d80d2ed2bc4b48be7d07fdd2754348a12d66b523",
+        "reason": "新 registry 普通 Mod 禁止游戏根目录脚本；重新打包时排除。"
+      }
+    ]
+  },
+  "files": [
+    {
+      "archive_path": "BepInEx/config/xingyistarry.mp.cfg",
+      "install_path": "BepInEx/config/xingyistarry.mp.cfg",
+      "size": 40,
+      "sha256": "763f8d0dfd831016af3d17d05b5d1a86381d7af53a384b13fd61d9e19e247a9f"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/Google.Protobuf.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/Google.Protobuf.dll",
+      "size": 472864,
+      "sha256": "6993ed65994db39340c1416c39cf210c2733a2f6c33f1b41f6dd7371a709a6c3"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/System.Buffers.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/System.Buffers.dll",
+      "size": 27992,
+      "sha256": "9444b5a41a816b193c033bec199d74cdfc8298ed8300a3c39a4e953dec137494"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/System.Memory.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/System.Memory.dll",
+      "size": 148760,
+      "sha256": "41b5e1a4c59abdb1ce1467f58c3d9fd06d39dff4fc61d500a2410fece8037f4b"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/System.Numerics.Vectors.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/System.Numerics.Vectors.dll",
+      "size": 163712,
+      "sha256": "2324ee5a35674269225e2aa20957ce8830dbca0cffb918bd593f7a3222dee480"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/System.Runtime.CompilerServices.Unsafe.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/System.Runtime.CompilerServices.Unsafe.dll",
+      "size": 23600,
+      "sha256": "1ad2dd7225d5162a0fd3a3b337a1949448520e3130a4bc8e010ec02f76097500"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.dll",
+      "size": 395264,
+      "sha256": "ce8c312961d9d19af0f33cf5c61c7172753307e4f6dd20c2b49bb87384afb64b"
+    },
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.Protocol.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Mp/XingyiStarry.Mp.Protocol.dll",
+      "size": 485888,
+      "sha256": "722eff89b2fd57ad366c43f0425d3f9595a7a715833d6948efc813c7df3d2bb4"
+    }
+  ]
+}

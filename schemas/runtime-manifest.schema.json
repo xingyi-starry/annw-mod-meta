@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RuntimeManifest",
+  "type": "object",
+  "required": [
+    "artifact",
+    "files",
+    "game",
+    "kind",
+    "runtime",
+    "schema_version"
+  ],
+  "properties": {
+    "artifact": {
+      "$ref": "#/definitions/Artifact"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/PayloadFile"
+      }
+    },
+    "game": {
+      "$ref": "#/definitions/GameRequirement"
+    },
+    "ignored_archive_entries": {
+      "description": "Explicitly listed non-payload files in the upstream runtime archive. Ordinary mods cannot use this escape hatch.",
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kind": {
+      "$ref": "#/definitions/ManifestKind"
+    },
+    "runtime": {
+      "$ref": "#/definitions/RuntimeMetadata"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Artifact": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "size",
+        "urls"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "GameRequirement": {
+      "type": "object",
+      "required": [
+        "assembly_sha256",
+        "game_id",
+        "steam_app_id"
+      ],
+      "properties": {
+        "assembly_sha256": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "display_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "game_id": {
+          "type": "string"
+        },
+        "steam_app_id": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "ManifestKind": {
+      "type": "string",
+      "enum": [
+        "mod",
+        "runtime"
+      ]
+    },
+    "PayloadFile": {
+      "type": "object",
+      "required": [
+        "archive_path",
+        "install_path",
+        "sha256",
+        "size"
+      ],
+      "properties": {
+        "archive_path": {
+          "type": "string"
+        },
+        "install_path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuntimeMetadata": {
+      "type": "object",
+      "required": [
+        "description",
+        "id",
+        "name",
+        "version"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "homepage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/definitions/RuntimeVersion"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuntimeVersion": {
+      "description": "Official BepInEx version with three or four numeric components",
+      "type": "string"
+    }
+  }
+}

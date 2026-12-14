@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RegistryIndex",
+  "type": "object",
+  "required": [
+    "generation",
+    "issued_at",
+    "mods",
+    "runtimes",
+    "schema_version"
+  ],
+  "properties": {
+    "generation": {
+      "description": "Monotonic generation; clients reject older signed indexes.",
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    },
+    "issued_at": {
+      "description": "RFC 3339 UTC timestamp.",
+      "type": "string"
+    },
+    "mods": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/VersionedManifestRef"
+        }
+      }
+    },
+    "runtimes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/RuntimeManifestRef"
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "PackageVersion": {
+      "description": "Semantic version (SemVer 2.0)",
+      "type": "string"
+    },
+    "RuntimeManifestRef": {
+      "type": "object",
+      "required": [
+        "manifest_sha256",
+        "manifest_url",
+        "version"
+      ],
+      "properties": {
+        "manifest_sha256": {
+          "type": "string"
+        },
+        "manifest_url": {
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/definitions/RuntimeVersion"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuntimeVersion": {
+      "description": "Official BepInEx version with three or four numeric components",
+      "type": "string"
+    },
+    "VersionedManifestRef": {
+      "type": "object",
+      "required": [
+        "manifest_sha256",
+        "manifest_url",
+        "version"
+      ],
+      "properties": {
+        "manifest_sha256": {
+          "type": "string"
+        },
+        "manifest_url": {
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/definitions/PackageVersion"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

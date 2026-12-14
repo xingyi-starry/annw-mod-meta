@@ -1,0 +1,275 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ModManifest",
+  "type": "object",
+  "required": [
+    "artifact",
+    "files",
+    "game",
+    "kind",
+    "mod",
+    "schema_version"
+  ],
+  "properties": {
+    "artifact": {
+      "$ref": "#/definitions/Artifact"
+    },
+    "conflicts": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ModConflict"
+      }
+    },
+    "dependencies": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ModDependency"
+      }
+    },
+    "exclusive_directories": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/PayloadFile"
+      }
+    },
+    "game": {
+      "$ref": "#/definitions/GameRequirement"
+    },
+    "kind": {
+      "$ref": "#/definitions/ManifestKind"
+    },
+    "mod": {
+      "$ref": "#/definitions/ModMetadata"
+    },
+    "plugin_guids": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runtime": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RuntimeRequirement"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Artifact": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "size",
+        "urls"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "GameRequirement": {
+      "type": "object",
+      "required": [
+        "assembly_sha256",
+        "game_id",
+        "steam_app_id"
+      ],
+      "properties": {
+        "assembly_sha256": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "display_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "game_id": {
+          "type": "string"
+        },
+        "steam_app_id": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "ManifestKind": {
+      "type": "string",
+      "enum": [
+        "mod",
+        "runtime"
+      ]
+    },
+    "ModConflict": {
+      "type": "object",
+      "required": [
+        "mod_id",
+        "version"
+      ],
+      "properties": {
+        "mod_id": {
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/definitions/VersionRange"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ModDependency": {
+      "type": "object",
+      "required": [
+        "mod_id",
+        "version"
+      ],
+      "properties": {
+        "mod_id": {
+          "type": "string"
+        },
+        "optional": {
+          "default": false,
+          "type": "boolean"
+        },
+        "version": {
+          "$ref": "#/definitions/VersionRange"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ModMetadata": {
+      "type": "object",
+      "required": [
+        "authors",
+        "description",
+        "id",
+        "license",
+        "name",
+        "version"
+      ],
+      "properties": {
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "homepage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "license": {
+          "description": "SPDX license expression, for example `MIT` or `MIT OR Apache-2.0`.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/definitions/PackageVersion"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PackageVersion": {
+      "description": "Semantic version (SemVer 2.0)",
+      "type": "string"
+    },
+    "PayloadFile": {
+      "type": "object",
+      "required": [
+        "archive_path",
+        "install_path",
+        "sha256",
+        "size"
+      ],
+      "properties": {
+        "archive_path": {
+          "type": "string"
+        },
+        "install_path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuntimeRequirement": {
+      "type": "object",
+      "required": [
+        "bepinex_version"
+      ],
+      "properties": {
+        "bepinex_version": {
+          "description": "Accepted BepInEx versions. This is independent of game compatibility.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/RuntimeVersionRange"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuntimeVersionRange": {
+      "description": "Official BepInEx version range supporting *, comparisons, caret, AND and ||",
+      "type": "string"
+    },
+    "VersionRange": {
+      "description": "Semantic version requirement",
+      "type": "string"
+    }
+  }
+}

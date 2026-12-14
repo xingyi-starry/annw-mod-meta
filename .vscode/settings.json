@@ -1,0 +1,16 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["/mods/*/*.json"],
+      "url": "./schemas/mod-manifest.schema.json"
+    },
+    {
+      "fileMatch": ["/runtimes/bepinex/*.json"],
+      "url": "./schemas/runtime-manifest.schema.json"
+    },
+    {
+      "fileMatch": ["/v1/index.json"],
+      "url": "./schemas/index.schema.json"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Generated registry and temporary validation output
+/v1/
+/.tmp/
+/.artifacts/
+/.schemas-generated/
+
+# Downloaded or rebuilt archives; tiny text fixtures are reproducible
+*.zip
+*.zip.*
+*.7z
+*.rar
+/downloaded/
+/downloads/
+/cache/
+
+# Never commit signing secrets
+/.secrets/
+*.key
+*.sec
+*.private
+minisign.key
+minisign2.key
+*.pfx
+*.p12
+
+# Local tooling
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
