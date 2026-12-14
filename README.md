@@ -22,7 +22,13 @@ Windows 使用 MSVC 工具链，将命令的 `cargo` 改为 `cargo +stable-x86_6
 
 阅读 [发布一个 Mod 版本](docs/releasing-a-mod.md)，将只含安装载荷的标准 ZIP 发布到自己的 Release，再提交 `mods/<mod_id>/<version>.json`。普通 Mod 只写入批准的 BepInEx 子目录；BepInEx core、Doorstop 和根卸载脚本不属于普通 Mod。
 
-已收录的真实示例为 [`XingyiStarry MP 0.11.3`](mods/xingyistarry.mp/0.11.3.json)，对应独立的 `XingyiStarry-MP-0.11.3-annw.zip`。BepInEx 5.4.23.5 由 [runtime 清单](runtimes/bepinex/5.4.23.5.json) 单独管理。
+当前收录：
+
+- [XingyiStarry MP 0.11.3](mods/xingyistarry.mp/0.11.3.json)：多人联机。
+- [XingyiStarry Minimap 1.0.0](mods/xingyistarry.minimap/1.0.0.json)：独立战斗小地图。
+- [XingyiStarry Model Zoom 0.1.0](mods/xingyistarry.modelzoom/0.1.0.json)：提高模型切换为兵牌的相机高度阈值。
+
+各 Mod 使用独立的 `-annw.zip` 标准包。BepInEx 5.4.23.5 由 [runtime 清单](runtimes/bepinex/5.4.23.5.json) 单独管理。
 
 ## 配套 Skills
 
