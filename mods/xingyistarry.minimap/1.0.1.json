@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "mod",
+  "mod": {
+    "id": "xingyistarry.minimap",
+    "name": "XingyiStarry Minimap",
+    "version": "1.0.1",
+    "description": "独立战斗小地图：地形、阵营单位、战争迷雾与相机视野，支持点击和拖动导航。",
+    "authors": [
+      "XingyiStarry"
+    ],
+    "license": "MIT",
+    "homepage": "https://github.com/xingyi-starry/annw-minimap"
+  },
+  "game": {
+    "game_id": "tactical-annihilation",
+    "steam_app_id": 3345550,
+    "assembly_sha256": [
+      "01258ffe454ca47c6d03b11f3f57b69172b3220709fdf8aff8503224ae1acbe9"
+    ],
+    "display_version": "1.0.13"
+  },
+  "runtime": {
+    "bepinex_version": ">=5.4.23.5, <6.0.0"
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "artifact": {
+    "urls": [
+      "https://github.com/xingyi-starry/annw-minimap/releases/download/v1.0.1/XingyiStarry-Minimap-1.0.1-annw.zip"
+    ],
+    "size": 17691,
+    "sha256": "51da338aeb41c25784fe1d1daa3d86abb2ec4d2f71ef4dc637578d76e02dee37"
+  },
+  "files": [
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.Minimap/XingyiStarry.Minimap.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.Minimap/XingyiStarry.Minimap.dll",
+      "size": 35840,
+      "sha256": "843f4a5551360690903906751ebea9bc746d460d205f5b3840cf6368357b1a1e"
+    }
+  ],
+  "plugin_guids": [
+    "xingyistarry.minimap"
+  ],
+  "exclusive_directories": [
+    "BepInEx/plugins/XingyiStarry.Minimap"
+  ]
+}
