@@ -1,13 +1,18 @@
 {
   "schema_version": 1,
-  "generation": 3,
-  "issued_at": "2026-12-14T16:34:14Z",
+  "generation": 4,
+  "issued_at": "2026-12-26T10:44:58Z",
   "mods": {
     "xingyistarry.minimap": [
       {
         "version": "1.0.0",
         "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.minimap/1.0.0.json",
         "manifest_sha256": "ecf87080e9f395f85082367e7320d44a71f81df078430b5d8cb3f71ed0394cff"
+      },
+      {
+        "version": "1.0.1",
+        "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.minimap/1.0.1.json",
+        "manifest_sha256": "b71adc1b75cba8b48af98415192d4e7b6b37a44dd6f6a953b1adf29b4c274f66"
       }
     ],
     "xingyistarry.modelzoom": [
@@ -15,6 +20,11 @@
         "version": "0.1.0",
         "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.modelzoom/0.1.0.json",
         "manifest_sha256": "5c0d9c58f9712dcd84def9a022caa62ba9028a875d6b38e751eb030fffbdd595"
+      },
+      {
+        "version": "0.1.1",
+        "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.modelzoom/0.1.1.json",
+        "manifest_sha256": "88911b86a46affb3cf75581ea7c96855820e1c57d4a794f7e383cbaf16c14d91"
       }
     ],
     "xingyistarry.mp": [
@@ -22,6 +32,11 @@
         "version": "0.11.3",
         "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.mp/0.11.3.json",
         "manifest_sha256": "5f18b370833f52c402e4c4280ee4543846c64c7de48e0862b799f6827081b652"
+      },
+      {
+        "version": "0.11.4",
+        "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.mp/0.11.4.json",
+        "manifest_sha256": "b0e9bc4c7a85ffff6376cd45c05a77f354434094dd80d65d484634096707884d"
       }
     ],
     "xingyistarry.rebalance": [
@@ -29,6 +44,11 @@
         "version": "1.0.0",
         "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.rebalance/1.0.0.json",
         "manifest_sha256": "890924dd69cb83824836ce40492027ed40501963b41aabb20a6357a2d16659ed"
+      },
+      {
+        "version": "1.0.1",
+        "manifest_url": "https://raw.githubusercontent.com/xingyi-starry/annw-mod-meta/registry/v1/manifests/xingyistarry.rebalance/1.0.1.json",
+        "manifest_sha256": "6cfeeeb59926a8e033a20cceedb53e9e51056bb42d30978a5017bb59f143ab5a"
       }
     ]
   },
