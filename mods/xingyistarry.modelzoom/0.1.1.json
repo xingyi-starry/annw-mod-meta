@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "mod",
+  "mod": {
+    "id": "xingyistarry.modelzoom",
+    "name": "XingyiStarry Model Zoom",
+    "version": "0.1.1",
+    "description": "将单位模型切换为兵牌的相机高度阈值提高 40%，沿用原版模型、兵牌和护盾显示逻辑。",
+    "authors": [
+      "XingyiStarry"
+    ],
+    "license": "MIT",
+    "homepage": "https://github.com/xingyi-starry/annw-model-zoom"
+  },
+  "game": {
+    "game_id": "tactical-annihilation",
+    "steam_app_id": 3345550,
+    "assembly_sha256": [
+      "01258ffe454ca47c6d03b11f3f57b69172b3220709fdf8aff8503224ae1acbe9"
+    ],
+    "display_version": "1.0.13"
+  },
+  "runtime": {
+    "bepinex_version": ">=5.4.23.5, <6.0.0"
+  },
+  "dependencies": [],
+  "conflicts": [],
+  "artifact": {
+    "urls": [
+      "https://github.com/xingyi-starry/annw-model-zoom/releases/download/v0.1.1/XingyiStarry-Model-Zoom-0.1.1-annw.zip"
+    ],
+    "size": 2482,
+    "sha256": "1d63d7f7fc9521b7b889b11ebbbbf0e8fe80e96c69bc1b26987f0a77b78ab8df"
+  },
+  "files": [
+    {
+      "archive_path": "BepInEx/plugins/XingyiStarry.ModelZoom/XingyiStarry.ModelZoom.dll",
+      "install_path": "BepInEx/plugins/XingyiStarry.ModelZoom/XingyiStarry.ModelZoom.dll",
+      "size": 5632,
+      "sha256": "c19c55670c8ac25315829592701f7657e9faec61e2b75e589baaee55c71a6725"
+    }
+  ],
+  "plugin_guids": [
+    "xingyistarry.modelzoom"
+  ],
+  "exclusive_directories": [
+    "BepInEx/plugins/XingyiStarry.ModelZoom"
+  ]
+}
